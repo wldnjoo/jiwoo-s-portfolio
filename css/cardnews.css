@@ -1,0 +1,115 @@
+#main .graphic_wrap .graphic_img > span > img {
+  height: auto;
+  aspect-ratio: 464 / 435;
+  object-fit: cover;
+}
+#main .graphic_wrap .cardnews_card .graphic_img {
+  cursor: pointer;
+}
+#main .graphic_wrap .cardnews_card:focus-within .graphic_hover {
+  opacity: 1;
+}
+body:has(.cardnews_dialog[open]) {
+  overflow: hidden;
+}
+.cardnews_dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 32px);
+  max-width: 464px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #252525;
+}
+.cardnews_dialog::backdrop {
+  background: rgba(17, 24, 39, 0.7);
+}
+.cardnews_head,
+.cardnews_controls {
+  display: flex;
+  align-items: center;
+}
+.cardnews_head {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cardnews_head h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+.cardnews_close,
+.cardnews_controls button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eef3ff;
+  color: #252525;
+  font-size: 2.4rem;
+  cursor: pointer;
+}
+.cardnews_controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.cardnews_slider {
+  width: 100%;
+  max-width: 48vh;
+  max-width: 48dvh;
+  aspect-ratio: 4 / 5;
+}
+.cardnews_slider .swiper-slide {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f1f4fb;
+}
+.cardnews_slider .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cardnews_slide_placeholder {
+  color: #345891;
+  font-size: 2rem;
+  font-weight: 500;
+}
+.cardnews_controls {
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.cardnews_count {
+  width: auto;
+  min-width: 50px;
+  text-align: center;
+}
+.cardnews_count,
+.cardnews_count span {
+  font-size: 1.4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cardnews_dialog[open] {
+    animation: cardnews_pop 0.2s ease-out;
+  }
+}
+@keyframes cardnews_pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (hover: none) {
+  #main .graphic_wrap .cardnews_card .graphic_hover {
+    opacity: 1;
+  }
+}

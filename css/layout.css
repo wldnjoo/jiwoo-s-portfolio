@@ -29,8 +29,11 @@
   height: 100px;
 }
 #header h1 a {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 600;
+}
+#header .menu_toggle {
+  display: none;
 }
 #header .gnb {
   display: flex;
@@ -38,9 +41,12 @@
 }
 #header .gnb > li > a {
   padding: 15px 0;
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   font-weight: 500;
   transition: all 0.2s linear;
+}
+#header .gnb > li > a[aria-current="page"] {
+  color: #195AFF;
 }
 #header .gnb > li:hover > a {
   color: #7DA2FF;
@@ -59,6 +65,9 @@
 /*메인영역*/
 #main {
   padding-top: 100px;
+}
+#main.project_list {
+  padding-top: 160px;
 }
 #main #home {
   padding: 90px 0;
@@ -284,7 +293,7 @@
     width: 0%;
   }
   100% {
-    width: 85%;
+    width: 95%;
   }
 }
 @keyframes skillbar04 {
@@ -292,7 +301,7 @@
     width: 0%;
   }
   100% {
-    width: 80%;
+    width: 90%;
   }
 }
 @keyframes skillbar05 {
@@ -300,7 +309,7 @@
     width: 0%;
   }
   100% {
-    width: 80%;
+    width: 90%;
   }
 }
 #main .aboutme_wrap .aboutme_right .aboutbot .skillbar span {
@@ -325,9 +334,21 @@
   border: 1px solid #7DA2FF;
   border-radius: 20px;
   background: #7DA2FF;
-  animation: skillbar01 3s linear forwards;
+  animation: skillbar03 3s linear forwards;
 }
 #main .aboutme_wrap .aboutme_right .aboutbot li:nth-child(2) .skillbar div span.on {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 90%;
+  height: 100%;
+  transform: translateY(-50%);
+  border: 1px solid #7DA2FF;
+  border-radius: 20px;
+  background: #7DA2FF;
+  animation: skillbar04 3s linear forwards;
+}
+#main .aboutme_wrap .aboutme_right .aboutbot li:nth-child(3) .skillbar div span.on {
   position: absolute;
   left: 0;
   top: 50%;
@@ -339,29 +360,17 @@
   background: #7DA2FF;
   animation: skillbar01 3s linear forwards;
 }
-#main .aboutme_wrap .aboutme_right .aboutbot li:nth-child(3) .skillbar div span.on {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 85%;
-  height: 100%;
-  transform: translateY(-50%);
-  border: 1px solid #7DA2FF;
-  border-radius: 20px;
-  background: #7DA2FF;
-  animation: skillbar03 3s linear forwards;
-}
 #main .aboutme_wrap .aboutme_right .aboutbot li:nth-child(4) .skillbar div span.on {
   position: absolute;
   left: 0;
   top: 50%;
-  width: 80%;
+  width: 95%;
   height: 100%;
   transform: translateY(-50%);
   border: 1px solid #7DA2FF;
   border-radius: 20px;
   background: #7DA2FF;
-  animation: skillbar04 3s linear forwards;
+  animation: skillbar01 3s linear forwards;
 }
 #main .aboutme_wrap .aboutme_right .aboutbot li:nth-child(5) .skillbar div span.on {
   position: absolute;
@@ -374,6 +383,64 @@
   border-radius: 20px;
   background: #7DA2FF;
   animation: skillbar05 3s linear forwards;
+}
+
+#main .project_visual {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 120px;
+  background: #fff;
+  text-align: center;
+}
+#main .project_visual_text {
+  padding: 0 20px 115px;
+  color: #111;
+}
+#main .project_visual_text h2 {
+  margin-bottom: 25px;
+  font-size: 20rem;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+#main .project_visual_text p {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+#main .project_visual_images {
+  --project-visual-gap: 8px;
+  overflow: hidden;
+}
+#main .project_visual_track {
+  display: flex;
+  width: max-content;
+}
+#main .project_visual_group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--project-visual-gap);
+  padding-right: var(--project-visual-gap);
+}
+#main .project_visual_images img {
+  display: block;
+  flex: 0 0 auto;
+  width: 29.4vw;
+  height: auto;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #main .project_visual_track.on {
+    animation: project_visual_flow 32s linear infinite;
+  }
+}
+
+@keyframes project_visual_flow {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /*uiux graphic 공통 팀*/
@@ -448,14 +515,16 @@
   align-items: end;
   margin-top: 30px;
 }
-#main .uiux_wrap .text_wrap .text p {
+#main .uiux_wrap .text_wrap .text p,
+#main .graphic_wrap .text_wrap .text p {
   margin-bottom: 6px;
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 500;
 }
-#main .uiux_wrap .text_wrap .text span {
+#main .uiux_wrap .text_wrap .text span,
+#main .graphic_wrap .text_wrap .text span {
   display: block;
-  font-size: 2.0rem;
+  font-size: 1.8rem;
 }
 #main .uiux_wrap .text_wrap .button {
   display: flex;
@@ -536,15 +605,25 @@
 #main .graphic_wrap .text_wrap .text {
   margin-top: 30px;
 }
-#main .graphic_wrap .text_wrap .text p {
-  margin-bottom: 6px;
-  font-size: 2.2rem;
-  font-weight: 500;
-}
 #main .graphic_wrap .text_wrap .text span {
-  display: block;
-  font-size: 1.8rem;
   word-break: keep-all;
+}
+
+#main .project_more {
+  display: table;
+  margin: 100px auto 0;
+  padding: 11px 36px;
+  border: 1px solid #195AFF;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #195AFF;
+  transition: all 0.2s linear;
+}
+#main .project_more:hover,
+#main .project_more:focus-visible {
+  background: #195AFF;
+  color: #fff;
 }
 
 /*contact 영역*/
@@ -606,7 +685,7 @@
   }
   #header .gnb > li > a {
     padding: 15px 0;
-    font-size: 2.0rem;
+    font-size: 1.7rem;
     font-weight: 500;
     transition: all 0.2s linear;
   }
@@ -621,6 +700,12 @@
   }
 
   /*메인영역*/
+  #main .project_visual {
+    margin-bottom: 68px;
+  }
+  #main .project_visual_text {
+    padding-bottom: 96px;
+  }
   #main #home {
     padding: 50px 0;
   }
@@ -682,12 +767,6 @@
   }
 
   /*uiux영역*/
-  #main .uiux_wrap .text_wrap .text p {
-    font-size: 2.2rem;
-  }
-  #main .uiux_wrap .text_wrap .text span {
-    font-size: 1.6rem;
-  }
   #main .uiux_wrap .text_wrap .button a {
     padding: 6px 15px;
     font-size: 1.5rem;
@@ -699,13 +778,26 @@
   /*graphic영역*/
   #main .graphic_wrap .text_wrap .text p {
     margin-bottom: 4px;
-    font-size: 2.0rem;
-  }
-  #main .graphic_wrap .text_wrap .text span {
-    font-size: 1.6rem;
   }
 
-  /*contact 영역*/
+  #main .project_more {
+  display: table;
+  margin: 48px auto 0;
+  padding: 11px 36px;
+  border: 1px solid #195AFF;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #195AFF;
+  transition: all 0.2s linear;
+}
+#main .project_more:hover,
+#main .project_more:focus-visible {
+  background: #195AFF;
+  color: #fff;
+}
+
+/*contact 영역*/
   #main #contact p {
     padding: 95px 0;
     font-size: 2.2rem;
@@ -722,7 +814,7 @@
 @media screen and (max-width: 1200px) {
   /*헤더영역*/
   #header h1 a {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
   }
   #header .gnb {
     display: flex;
@@ -730,11 +822,17 @@
   }
   #header .gnb > li > a {
     padding: 15px 0;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: 500;
   }
 
   /*메인영역*/
+  #main .project_visual {
+    margin-bottom: 56px;
+  }
+  #main .project_visual_text h2 {
+    font-size: 17rem;
+  }
   #main .home .profile {
     width: 57%;
   }
@@ -840,10 +938,14 @@
   }
   #main .uiux_wrap .text_wrap .text p {
     margin-bottom: 2px;
+  }
+  #main .uiux_wrap .text_wrap .text p,
+  #main .graphic_wrap .text_wrap .text p {
     font-size: 2.0rem;
   }
-  #main .uiux_wrap .text_wrap .text span {
-    font-size: 1.5rem;
+  #main .uiux_wrap .text_wrap .text span,
+  #main .graphic_wrap .text_wrap .text span {
+    font-size: 1.6rem;
   }
   #main .uiux_wrap .text_wrap .button {
     display: flex;
@@ -869,8 +971,28 @@
     position: relative;
     width: calc((100% - 24px) / 2);
   }
+  #main .project_preview .graphic_wrap li:nth-child(n + 5) {
+    display: none;
+  }
 
-  /*contact 영역*/
+  #main .project_more {
+  display: table;
+  margin: 48px auto 0;
+  padding: 11px 36px;
+  border: 1px solid #195AFF;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #195AFF;
+  transition: all 0.2s linear;
+}
+#main .project_more:hover,
+#main .project_more:focus-visible {
+  background: #195AFF;
+  color: #fff;
+}
+
+/*contact 영역*/
   #main #contact p {
     padding: 60px 0 70px;
     font-size: 2.2rem;
@@ -893,14 +1015,14 @@
     height: 80px;
   }
   #header h1 a {
-    font-size: 2.2rem;
+    font-size: 1.9rem;
   }
   #header .gnb {
     column-gap: 33px;
   }
   #header .gnb > li > a {
     padding: 15px 0;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 500;
   }
   /*공통*/
@@ -912,6 +1034,21 @@
     font-size: 3.2rem;
   }
   /*메인영역*/
+  #main .project_visual {
+    margin-bottom: 48px;
+  }
+  #main .project_visual_text h2 {
+    font-size: 14.5rem;
+  }
+  #main .project_visual_text p {
+    font-size: 1.4rem;
+  }
+  #main .project_visual_images {
+    --project-visual-gap: 7px;
+  }
+  #main .project_visual_text {
+    padding-bottom: 68px;
+  }
   #main .home {
     column-gap: 47px;
   }
@@ -984,17 +1121,32 @@
     height: 60px;
   }
   #header h1 a {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
   #header .gnb {
     column-gap: 22px;
   }
   #header .gnb > li > a {
     padding: 15px 0;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 500;
   }
   /*메인영역*/
+  #main .project_visual {
+    margin-bottom: 40px;
+  }
+  #main .project_visual_text h2 {
+    font-size: 12rem;
+  }
+  #main .project_visual_text p {
+    font-size: 1.1rem;
+  }
+  #main .project_visual_images {
+    --project-visual-gap: 6px;
+  }
+  #main.project_list {
+    padding-top: 100px;
+  }
   #main #home {
     padding: 10px 0;
   }
@@ -1124,14 +1276,37 @@
   }
   #main .graphic_wrap .text_wrap .text p {
     margin-bottom: 2px;
-    font-size: 2.0rem;
   }
   #main .graphic_wrap .text_wrap .text span {
-    font-size: 1.5rem;
     word-spacing: -1px;
   }
+  #main .uiux_wrap .text_wrap .text p,
+  #main .graphic_wrap .text_wrap .text p {
+    font-size: 1.8rem;
+  }
+  #main .uiux_wrap .text_wrap .text span,
+  #main .graphic_wrap .text_wrap .text span {
+    font-size: 1.5rem;
+  }
 
-  /*contact 영역*/
+  #main .project_more {
+  display: table;
+  margin: 48px auto 0;
+  padding: 11px 36px;
+  border: 1px solid #195AFF;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #195AFF;
+  transition: all 0.2s linear;
+}
+#main .project_more:hover,
+#main .project_more:focus-visible {
+  background: #195AFF;
+  color: #fff;
+}
+
+/*contact 영역*/
   #main #contact p {
     font-size: 2.0rem;
   }
@@ -1146,7 +1321,7 @@
 @media screen and (max-width: 744px) {
   /*헤더영역*/
   #header .gnb {
-    display: none;
+    column-gap: 16px;
   }
 
   /*공통*/
@@ -1159,6 +1334,21 @@
   }
 
   /*메인영역*/
+  #main .project_visual {
+    margin-bottom: 32px;
+  }
+  #main .project_visual_text h2 {
+    font-size: 9.4rem;
+  }
+  #main .project_visual_text p {
+    font-size: 1rem;
+  }
+  #main .project_visual_images {
+    --project-visual-gap: 5px;
+  }
+  #main .project_visual_text {
+    padding-bottom: 48px;
+  }
   #main #home {
     padding: 0px;
   }
@@ -1291,6 +1481,16 @@
     width: 100%;
     margin-bottom: 40px;
   }
+  #main .project_preview .uiux_wrap li:nth-child(2) {
+    margin-bottom: 0;
+  }
+  #main .project_preview .uiux_wrap li:nth-child(n + 3) {
+    display: none;
+  }
+  #main .project_more {
+    margin-top: 32px;
+    font-size: 1.6rem;
+  }
 
   /*graphic영역*/
   #main .graphic_wrap ul {
@@ -1313,13 +1513,15 @@
     margin-top: 12px;
   }
   #main .graphic_wrap .text_wrap .text p {
-    margin-bottom: 2px;
-    font-size: 1.6rem;
     word-break: keep-all;
   }
+  #main .uiux_wrap .text_wrap .text p,
+  #main .graphic_wrap .text_wrap .text p {
+    font-size: 1.6rem;
+  }
+  #main .uiux_wrap .text_wrap .text span,
   #main .graphic_wrap .text_wrap .text span {
     font-size: 1.3rem;
-    word-spacing: -1px;
   }
   /*그래픽 팀*/
   #main .team {
@@ -1340,8 +1542,70 @@
 
 @media screen and (max-width: 490px) {
   /*헤더영역*/
-  #header .gnb {
-    display: none;
+  #header .header:not(.menu_ready) {
+    flex-direction: column;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  #header .gnb > li > a {
+    padding: 4px 0;
+  }
+  #header .menu_ready .menu_toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    color: #252525;
+    cursor: pointer;
+  }
+  #header .menu_toggle span {
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  #header .menu_toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+  #header .menu_toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  #header .menu_toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  #header .menu_ready #header_nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 78%;
+    max-width: 320px;
+    height: calc(100vh - 60px);
+    height: calc(100dvh - 60px);
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+    background: #fff;
+    box-shadow: -10px 0 24px rgba(0, 0, 0, 0.12);
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(100%);
+    transition: transform 0.28s ease, visibility 0s linear 0.28s;
+  }
+  #header .menu_ready .menu_toggle[aria-expanded="true"] + #header_nav {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition-delay: 0s;
+  }
+  #header .menu_ready .gnb {
+    flex-direction: column;
+    padding: 6px 20px 12px;
+  }
+  #header .menu_ready .gnb > li > a {
+    min-height: 44px;
+    padding: 13px 0;
   }
 
   #main h2 {
@@ -1349,6 +1613,15 @@
   }
 
   /*메인영역*/
+  #main .project_visual_text h2 {
+    font-size: 6.6rem;
+  }
+  #main .project_visual_images {
+    --project-visual-gap: 4px;
+  }
+  #main .project_visual_text {
+    padding-bottom: 32px;
+  }
   #main #home {
     padding: 0px;
   }
@@ -1440,15 +1713,25 @@
   #main .uiux_wrap .text_wrap {
     margin-top: 17px;
   }
-  #main .uiux_wrap .text_wrap .text p {
-    margin-bottom: 2px;
-    font-size: 1.8rem;
-  }
-  #main .uiux_wrap .text_wrap .text span {
-    font-size: 1.5rem;
-  }
 
-  /*contact 영역*/
+  #main .project_more {
+  display: table;
+  margin: 48px auto 0;
+  padding: 11px 36px;
+  border: 1px solid #195AFF;
+  border-radius: 50px;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #195AFF;
+  transition: all 0.2s linear;
+}
+#main .project_more:hover,
+#main .project_more:focus-visible {
+  background: #195AFF;
+  color: #fff;
+}
+
+/*contact 영역*/
   #main #contact p {
     font-size: 1.8rem;
   }
@@ -1468,5 +1751,11 @@
   #footer p {
     margin-bottom: 20px;
     font-size: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 490px) and (prefers-reduced-motion: reduce) {
+  #header .menu_ready #header_nav {
+    transition: none;
   }
 }
